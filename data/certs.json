@@ -15,6 +15,20 @@
       "url": "https://labs.cyberwarfare.live/credential/achievement/6ae73c3d7bd2ad90654e7a88"
     },
     {
+      "mark": "CWL",
+      "name": "Certified Red Team Infrastructure Developer (CRT-ID)",
+      "issuer": "CyberWarfare Labs",
+      "description": "Conception OPSEC d'infrastructures Red Team, campagnes de phishing et d'accès initial, déploiements on-prem et cloud.",
+      "url": "https://labs.cyberwarfare.live/credential/achievement/6b09533996803bfbfc5641ed"
+    },
+    {
+      "mark": "CWL",
+      "name": "Certified Red Team Analyst (CRTA)",
+      "issuer": "CyberWarfare Labs",
+      "description": "Méthodologies Red Team, TTP MITRE ATT&CK, attaques Kerberos sur Active Directory, pivoting et mouvement latéral.",
+      "url": "https://labs.cyberwarfare.live/credential/achievement/6b0bfce648939fd2c6c1e356"
+    },
+    {
       "mark": "ISO",
       "name": "ISO/IEC 27001:2022 Information Security Associate",
       "issuer": "SkillFront",

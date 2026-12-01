@@ -37,23 +37,61 @@ function block(title, body) {
   ]);
 }
 
+function chip(label, value, count, active) {
+  return el("button", {
+    type: "button",
+    class: "chip" + (active ? " active" : ""),
+    "data-filter": value,
+    "aria-pressed": active ? "true" : "false",
+  }, [`${label} `, el("span", { class: "count", text: `(${count})` })]);
+}
+
+function renderFilters(mount, counts) {
+  const row = el("div", { class: "filters", "aria-label": "Filtrer les certifications" }, [
+    chip("Toutes", "all", counts.ok + counts.warn, true),
+    chip("Obtenues", "ok", counts.ok, false),
+    chip("En préparation", "warn", counts.warn, false),
+  ]);
+  row.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    row.querySelectorAll(".chip").forEach((c) => { c.classList.remove("active"); c.setAttribute("aria-pressed", "false"); });
+    btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
+    const f = btn.dataset.filter;
+    mount.querySelectorAll("section[data-state]").forEach((sec) => {
+      sec.hidden = !(f === "all" || sec.dataset.state === f);
+    });
+  });
+  return el("section", { class: "block" }, [el("div", { class: "wrap" }, [row])]);
+}
+
 fetch("data/certs.json")
   .then((r) => { if (!r.ok) throw new Error(`certs.json (${r.status})`); return r.json(); })
   .then((data) => {
     const mount = document.getElementById("certs-content");
     mount.innerHTML = "";
 
-    if (Array.isArray(data.obtained) && data.obtained.length) {
-      mount.append(block("Obtenues",
-        el("div", { class: "item-grid" }, data.obtained.map((c) => certCard(c, "ok")))));
+    const ok = Array.isArray(data.obtained) ? data.obtained : [];
+    const warn = Array.isArray(data.in_progress) ? data.in_progress : [];
+    const platforms = Array.isArray(data.platforms) ? data.platforms : [];
+
+    if (ok.length && warn.length) {
+      mount.append(renderFilters(mount, { ok: ok.length, warn: warn.length }));
     }
-    if (Array.isArray(data.in_progress) && data.in_progress.length) {
-      mount.append(block("En préparation",
-        el("div", { class: "item-grid" }, data.in_progress.map((c) => certCard(c, "warn")))));
+    if (ok.length) {
+      const s = block("Obtenues", el("div", { class: "item-grid" }, ok.map((c) => certCard(c, "ok"))));
+      s.dataset.state = "ok";
+      mount.append(s);
     }
-    if (Array.isArray(data.platforms) && data.platforms.length) {
+    if (warn.length) {
+      const s = block("En préparation", el("div", { class: "item-grid" }, warn.map((c) => certCard(c, "warn"))));
+      s.dataset.state = "warn";
+      mount.append(s);
+    }
+    if (platforms.length) {
       mount.append(block("Plateformes CTF & entraînement",
-        el("div", { class: "link-grid" }, data.platforms.map(platformCard))));
+        el("div", { class: "link-grid" }, platforms.map(platformCard))));
     }
     initReveal();
   })
