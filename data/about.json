@@ -1,5 +1,5 @@
 {
-  "summary": "Développeur de formation (EPITECH), je me suis réorienté vers la cybersécurité défensive et prépare un Master 2 à l'École 2600, en Île-de-France. Mon cœur de métier est la Blue Team : SOC, détection, réponse à incident et durcissement. Je le complète par la gouvernance (audit, analyse de risques) et l'offensive (test d'intrusion), qui m'aident à prioriser les risques et à penser comme l'attaquant que je dois détecter.",
+  "summary": "Développeur EPITECH reconverti à la cybersécurité défensive, en Master 2 à l'École 2600 (Île-de-France). Cœur de métier Blue Team ; audit et test d'intrusion en complément, pour prioriser les risques et penser comme l'attaquant.",
   "formations": [
     {
       "period": "Septembre 2024 — en cours",
@@ -52,7 +52,16 @@
       ]
     },
     {
-      "period": "Août 2022 — octobre 2024",
+      "period": "Novembre 2022 — décembre 2022",
+      "title": "Développeur web",
+      "org": "Oueso · Noisy-le-Grand · Stage",
+      "points": [
+        "Maintenance de sites e-commerce : performance, accessibilité et gestion back office",
+        "Contrôles de sécurité et mise à jour des systèmes de protection"
+      ]
+    },
+    {
+      "period": "Août 2022 — octobre 2022",
       "title": "Développeur web",
       "org": "Bolloré Transport & Logistics · Cotonou · Stage",
       "points": [
